@@ -23,7 +23,7 @@ echo -e "Display all array elements: ${Fruit[@]} \n" #"@" read array as array
 
 echo -e "Display 3rd array element : ${Fruit[2]} \n"
 
-echo -e "Number of elements: ${#Fruit[*]} \n" #  "#" array len
+echo -e "Number of elements: ${#Fruit[*]} \n" #  "#" array len/ count
 
 # Loops
 
