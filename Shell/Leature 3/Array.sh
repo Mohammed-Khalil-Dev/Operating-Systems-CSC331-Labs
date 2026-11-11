@@ -1,7 +1,10 @@
 #!/bin/bash
 
 # A Shell Script for Testing Arrays
-
+#if value exists override. 
+#if dont add the element on the postion.
+#All elemets that are not set are ignored in loops 
+#Arrays in bash like dict or hashmaps but for numbers
 Fruit[0]="Apple"
 
 Fruit[1]="Banana"
@@ -9,8 +12,8 @@ Fruit[1]="Banana"
 Fruit[2]="Orange"
 
 Fruit[3]="Mango"
-
-Fruit[4]="Cherry"
+# skip 4 to 6
+Fruit[7]="Cherry"
 
 clear # clear terminal
 
@@ -24,11 +27,11 @@ echo -e "Number of elements: ${#Fruit[*]} \n" #  "#" array len
 
 # Loops
 
-Letters=(A B C D)
+Letters=("A" "B" "C" "D")
 
 echo -e "Display all array elements using for-loop: \n"
 
-for i in ${Letters[@]}  #or *
+for i in "${Letters[@]}"  # * and @ only matter with " " where * as single str and @ as elements
 
 do
 
@@ -39,10 +42,12 @@ done
 # add new element
 
 read -p "Please enter a letter: " a
+# "" to treat input as a single element and dont split if there are a space
+# () array syntax to append a new element to the existing array
+Letters+=("$a")
 
-Letters+=($a)
-
-for i in ${Letters[@]}  #better to use functions to avoid repetitions
+# "" so not to split elements 
+for i in "${Letters[@]}"  #better to use functions to avoid repetitions
 
 do
 

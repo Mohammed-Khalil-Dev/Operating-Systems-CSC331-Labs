@@ -13,8 +13,8 @@ echo "5. Current working directory"
 echo "6. Exit"
 
 
-
-while read -p "Please enter your choice: " x
+#check command exit code.
+while read -p "Please enter your choice: " x;
 
 do
 

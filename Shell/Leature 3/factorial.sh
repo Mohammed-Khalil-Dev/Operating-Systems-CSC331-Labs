@@ -1,6 +1,6 @@
 #!/bin/bash
 #check if pram count less then 1
-if [ $# -lt 1 ] # enterend pram count
+if (($# < 1)) || [ "$#" -gt 1 ]; # enterend pram count
 
 then
 
@@ -14,11 +14,11 @@ counter=$1 # first pram
 
 factorial=1
 
-while [ $counter -gt 0 ]; do
+while ((counter > 0)); do
 
-  factorial=$(($factorial * $counter))
+  factorial=$((factorial * counter))
 
-  counter=$(($counter - 1))
+  counter=$((counter - 1))
 
 done
 

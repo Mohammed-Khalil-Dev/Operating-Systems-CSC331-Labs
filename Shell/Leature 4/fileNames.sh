@@ -1,10 +1,11 @@
 #!/bin/bash
 
-for filename in $(ls --all) # better to use *
+for filename in $(ls 'Shell/Leature 3' --all) # better to use *
 
 do
-
-  ext="${filename##*.}" # Take extension available in a filename
+  # use ## to remove the longest match of *. in filename. so what left is last extension
+  # for example "archive.tar.gz" longest match is "archive.tar." so it removes and left is "gz"
+  ext="${filename##*.}" 
     
   case "$ext" in
 

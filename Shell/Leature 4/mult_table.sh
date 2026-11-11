@@ -19,8 +19,9 @@ i=1
 
 while [ $i -le 10 ]; do
 
-  printf "%2d * %2d = %3d\n" $n $i $(($i * $n)) # C command function?
+  echo "$n * $i = $((i * n))"
+  # printf "%2d * %2d = %3d\n" $n $i $(($i * $n)) # C command function?
 
-  i=$(($i + 1))
+  i=$((i + 1))
 
 done

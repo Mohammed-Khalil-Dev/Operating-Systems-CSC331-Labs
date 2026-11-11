@@ -2,8 +2,8 @@
 read -p "Enter x: " x
 read -p "Enter y: " y
 
-if [ "$x" = "$y" ]; then
+if [ "$x" == "$y" ]; then
     echo "Equal"
-else
+elif [ "$x" != "$y" ]; then
     echo "Not equal"
 fi

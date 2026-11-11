@@ -5,7 +5,7 @@ b="Windows"
 
 # Equal
 
-if [ "$a" = "$b" ]; then
+if [ "$a" == "$b" ]; then
 
   echo "$a = $b : strings are equal"
 
