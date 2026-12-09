@@ -7,7 +7,8 @@ struct st {
 } st1; // an object var
  
 void print_message(st* x) {
-    // -> get values from pointer?
+    // -> get values from pointer (only for struct)
+    // -> if it pointer to struct . if it a struct var
     cout << "Threading: " << x->r + x->b << endl;
 }
 int main() {
