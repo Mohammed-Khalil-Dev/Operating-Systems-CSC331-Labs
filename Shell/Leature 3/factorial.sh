@@ -1,5 +1,5 @@
 #!/bin/bash
-#check if pram count less then 1
+#check if pram count less then 1 or more then 1.
 if (($# < 1)) || [ "$#" -gt 1 ]; # enterend pram count
 
 then

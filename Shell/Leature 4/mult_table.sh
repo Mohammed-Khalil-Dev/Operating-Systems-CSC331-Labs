@@ -1,7 +1,7 @@
 #!/bin/bash
-if [ $# -eq 0 ]; then
+if (( $# != 1 )); then
 
-  echo "Syntax Error - Arguments missing in $0"
+  echo "Syntax Error - input only one argement"
 
   echo ">> Enter the number as a parameter to print its multiplication table"
 

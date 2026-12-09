@@ -30,8 +30,8 @@ echo -e "Number of elements: ${#Fruit[*]} \n" #  "#" array len/ count
 Letters=("A" "B" "C" "D")
 
 echo -e "Display all array elements using for-loop: \n"
-
-for i in "${Letters[@]}"  # * and @ only matter with " " where * as single str and @ as elements
+# * and @ only matter with " " where * as single str and @ as elements
+for i in "${Letters[@]}"  
 
 do
 
