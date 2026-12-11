@@ -8,7 +8,7 @@ using namespace std;
 //void*: any address
 void* print_message(void* arg) {
   // *: with types (infront x*) address of type x
-  // Step 1: Relabel the mystery address as a string address
+  // Step 1: Relabel the mystery address as a string address (looks similar to casting)
   string* ptr = (string*)arg;  
   // *: with pointers (at back *pr) what inside the address
   // Step 2: Follow that address to pull out "Hello"
