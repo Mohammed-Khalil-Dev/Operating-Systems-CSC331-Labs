@@ -94,7 +94,7 @@ void calTime() {
         cout<<"\nProcess-"<<i+1<<"\t|\t"<<burst_time[i]<<"\t\t|\t\t"<<wait_time[i];
     }
     avarage_wait_time=(double) total_wait_time / number_of_process;
-    cout<<"\n\n\t Average Waiting Time = "<<avarage_wait_time;
+    cout<<"\n\n\t Average Waiting Time = "<<avarage_wait_time << endl;
         
 }
 
