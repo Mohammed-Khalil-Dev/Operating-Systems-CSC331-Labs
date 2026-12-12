@@ -7,7 +7,7 @@
 #include <unistd.h> 
 using namespace std;
 
-void slowlyFillMemory(int sizeOfBlockMB, double sleepDurationSeconds);
+void slowlyFillMemory(int sizeOfBlockMB, int sleepDurationSeconds);
 void spawnFakeUserTest(string binaryPath, bool isHog, string existingUser = "");
 void cleanupFakeUsers();
 
@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
     // Memory spike mode
     if (mode == "hog") {
         cout << "[Test Program] Allocating memory..." << endl;
-        slowlyFillMemory(25, 1);
+        slowlyFillMemory(100, 1);
     }
 
     // Default: simulate a blacklisted program idling in the background
@@ -59,7 +59,7 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
-void slowlyFillMemory(int sizeOfBlockMB, double sleepDurationSeconds) {
+void slowlyFillMemory(int sizeOfBlockMB, int sleepDurationSeconds) {
         vector<char*> memoryChunks;
         int sizeOfBlockBytes = sizeOfBlockMB * 1024 * 1024; // sizeOfBlockMB in bytes
         int totalAllocatedMB = 0;
@@ -71,7 +71,7 @@ void slowlyFillMemory(int sizeOfBlockMB, double sleepDurationSeconds) {
             //fill block with 1s to ensure the memory is actually used
             memset(block, 1, sizeOfBlockBytes);
             memoryChunks.push_back(block);
-            
+
             totalAllocatedMB += sizeOfBlockMB;
             double percentUsed = (totalAllocatedMB / totalRamMB) * 100.0;
             cout << "[Test Program] Memory Used: " << totalAllocatedMB << " MB / "
@@ -102,7 +102,13 @@ void spawnFakeUserTest(string executablePath, bool isHog, string existingUser) {
         cout << "[Spawner] Reusing fake user: " << fakeUser << endl;
     }
 
-    // Launch the program as the fake user in the background (&)
+    cout << "[Spawner] Launched " << targetPath << " as " << fakeUser << endl;
+    if (isHog) {
+        cout << "[Tip] To trigger other Strikes on this SAME user later, run:\n"
+             << "      sudo ./test_virus auto hog " << fakeUser << endl;
+    }
+
+    // Launch the program as the fake user
     string runExecutableFromFakeUser = "sudo -u " + fakeUser + " " + targetPath;
     if (isHog) {
         runExecutableFromFakeUser += " hog";
@@ -110,14 +116,9 @@ void spawnFakeUserTest(string executablePath, bool isHog, string existingUser) {
     else {
         runExecutableFromFakeUser += " idle";
     }
-    runExecutableFromFakeUser += " &"; // Run in the background
     system(runExecutableFromFakeUser.c_str());
 
-    cout << "[Spawner] Launched " << targetPath << " as " << fakeUser << endl;
-    if (isHog) {
-        cout << "[Tip] To trigger other Strikes on this SAME user later, run:\n"
-             << "      sudo ./test_virus auto hog " << fakeUser << endl;
-    }
+
 }
 
 void cleanupFakeUsers() {

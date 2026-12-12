@@ -4,10 +4,11 @@
 #include <cstdlib>   
 using namespace std;
 
-const double MAX_MEMORY_PERCENT = 50.0;
+const double MAX_MEMORY_PERCENT = 10.0;
 const int BLACKLIST_COUNT = 3;
 
-const string CURRENT_USERNAME = getenv("USER");// Get the current user running the program
+const char* currentUserEnv = getenv("USER");
+const string CURRENT_USERNAME = (currentUserEnv != nullptr) ? currentUserEnv : "root";
 const char* sudoUser = getenv("SUDO_USER");
 const string ADMIN_USERNAME = (sudoUser != nullptr) ? sudoUser : CURRENT_USERNAME;
 
@@ -133,7 +134,10 @@ void scanSnapshot(string filename) {
     
     // read each line of the snapshot file and parse the process information
     while (inFile >> p.pid >> p.user >> p.name >> p.memUsage) {
-
+        
+        if (p.user == "root" || p.user == CURRENT_USERNAME || p.user == ADMIN_USERNAME) {
+            continue;
+        }
         if (isBlacklisted(p.name)) {
             logIncident(p, "Blacklisted Virus Signature");
             defendSystem(p, true);  

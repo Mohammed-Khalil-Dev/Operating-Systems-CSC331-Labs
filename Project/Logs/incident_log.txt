@@ -1,2 +1,0 @@
-ALERT | Reason: Blacklisted Virus Signature | User: tempuser_1608 | Process: virus_sim (PID: 51925) | Memory: 0%
-ALERT | Reason: Blacklisted Virus Signature | User: tempuser_9467 | Process: virus_sim (PID: 52342) | Memory: 0%

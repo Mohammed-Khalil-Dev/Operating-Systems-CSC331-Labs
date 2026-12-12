@@ -2,8 +2,8 @@
 
 mkdir -p Logs
 
-
-if [ ! -f "./agent" ]; then
+# Compile if ./agent is missing OR if agent.cpp was modified since last compile
+if [ ! -f "./agent" ] || [ "agent.cpp" -nt "./agent" ]; then
     echo "[Monitor] Compiling agent.cpp..."
     g++ agent.cpp -o agent
 fi
